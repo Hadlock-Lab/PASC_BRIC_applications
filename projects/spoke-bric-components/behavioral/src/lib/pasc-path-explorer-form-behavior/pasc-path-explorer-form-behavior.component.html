@@ -1,0 +1,8 @@
+<pasc-optimal-path-form placeholderStartNode="Starting node" placeholderEndNode="Ending node"
+  [startNodeList]="startNodeList" [endNodeList]="endNodeList" searchValueStartNode="" searchValueEndNode=""
+  [itemNodeTypeList]="itemNodeTypeList" [itemEdgeTypeList]="itemEdgeTypeList" [withExamples]="withExamples"
+  (findButtonClick)="submitOptimalPathFormCopy($event)" (searchStartNode)="getSearchStartNode($event)"
+  (searchEndNode)="getSearchEndNode($event)" (closeForm)="closeForm.emit()"
+  (selectedStartNodesChange)="selectedStartNodesChange($event)"
+  (selectedEndNodesChange)="selectedEndNodesChange($event)">
+</pasc-optimal-path-form>

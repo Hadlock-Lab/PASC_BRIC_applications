@@ -1,0 +1,46 @@
+<mat-card class="card" cdkOverlayOrigin #origin="cdkOverlayOrigin">
+  <div class="header">
+    <span class="name">PASC Node Search</span>
+    <button mat-icon-button class="close-button" (click)="closeClick.emit()">
+      <mat-icon svgIcon="clear_node_search"></mat-icon>
+    </button>
+  </div>
+  <div class="input-search-section">
+    <bric-node-search-input-autocomplete #searchInput [nodes]="nodes" (search)="onSearch($event)"
+      (nodeSelected)="selectedNode = $event">
+    </bric-node-search-input-autocomplete>
+    <div *ngIf="withExamples">
+      Example queries:
+      <span class="exampleButton" (click)="prefillSearch('long covid')">long covid</span>,
+      <span class="exampleButton" (click)="prefillSearch('covid-19')">covid-19</span>,
+      <span class="exampleButton" (click)="prefillSearch('fatigue')">fatigue</span>
+    </div>
+  </div>
+
+  <div class="help-section">
+    <bric-label value="Learn about nodes"></bric-label>
+    <button mat-icon-button (mouseenter)="hoverOpen = true" (mouseleave)="hoverOpen = false">
+      <mat-icon svgIcon="help_node_search"></mat-icon>
+    </button>
+  </div>
+
+  <div class="bottom-wrapper">
+    <div class="bottom-section">
+      <pasc-button text="SHOW ALL DEFAULT NEIGHBORS" [disabled]="!selectedNode" type="secondary"
+        (buttonClick)="useDefaultsClick.emit(selectedNode)">
+      </pasc-button>
+      <pasc-button text="CONFIGURE NEIGHBORS NODE TYPES & SHOW" [disabled]="!selectedNode"
+        (buttonClick)="configureClick.emit(selectedNode)">
+      </pasc-button>
+    </div>
+    <div class="pasc-links">
+      <a href="/pasc-disclaimer" target="_blank"><span>Disclaimer & privacy policy</span></a>
+      <a href="mailto:pascappsrecover@isbscience.org" target="_blank"><span>Contact us & error report</span></a>
+    </div>
+  </div>
+</mat-card>
+
+<ng-template cdkConnectedOverlay [cdkConnectedOverlayOrigin]="origin" [cdkConnectedOverlayOpen]="hoverOpen"
+  [cdkConnectedOverlayPositions]="positions" [cdkConnectedOverlayOffsetX]="10">
+  <ng-content></ng-content>
+</ng-template>

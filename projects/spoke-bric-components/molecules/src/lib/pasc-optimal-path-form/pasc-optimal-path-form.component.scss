@@ -1,0 +1,144 @@
+:host {
+  display: block;
+  width: 52rem;
+  max-height: calc(100vh - 11rem);
+  max-width: calc(100vw - 40rem);
+  min-width: 42rem;
+  overflow-y: auto;
+
+  .search-container {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    border-radius: 0.5rem;
+    height: 100%;
+  }
+
+  .top-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 2rem;
+  }
+
+  .clear-button {
+    position: absolute;
+    right: 0;
+  }
+
+  .optimal-label {
+    display: flex;
+    justify-content: center;
+  }
+
+  ::ng-deep bric-label.optimal-label mat-label {
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+    color: #616161;
+  }
+
+  .type-section {
+    display: flex;
+    flex-direction: row;
+    height: 25rem;
+    max-height: calc(100vh - 40rem);
+    margin-bottom: 1rem;
+    gap: 2rem;
+  }
+
+  .type-instance-section {
+    margin-bottom: 1rem;
+    position: relative;
+
+    ::ng-deep .bric-form {
+      max-height: calc(100vh - 40rem);
+    }
+  }
+
+  .bric-search-input {
+    height: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .search-start-node,
+  .search-end-node {
+    flex-grow: 1;
+    width: 50%;
+  }
+
+  bric-multi-select-list {
+    height: calc(100% - 3.5rem);
+    border-width: 0.063rem;
+    border-style: solid;
+    border-radius: 0.25rem;
+
+    ::ng-deep .mat-list-text {
+      .option > span:first-child {
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  .mat-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .input-container {
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .items-label {
+    width: 12.5rem;
+    font-size: 1rem;
+  }
+
+  .btn-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 3.625rem;
+    padding-bottom: 1.5625rem;
+    padding-right: 7.25rem;
+  }
+
+  .pasc-find-btn {
+    width: 10rem;
+    height: 2.5rem;
+  }
+
+  .section-input {
+    display: flex;
+    flex-direction: row;
+    height: 5.5rem;
+  }
+
+  .filler {
+    flex-grow: 1;
+  }
+
+  .bottom-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+
+    a {
+      text-decoration: none;
+      font-size: 12px;
+      color: black;
+    }
+  }
+}
+
+span.exampleButton {
+  cursor: pointer;
+  text-decoration: underline;
+  color: #0077cc;
+}

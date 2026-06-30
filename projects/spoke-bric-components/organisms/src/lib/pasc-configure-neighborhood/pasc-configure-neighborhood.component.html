@@ -1,0 +1,97 @@
+<div class="configure-neighborhood" [class.disabled]="defaultSettingsPanelOpen" cdkOverlayOrigin
+  #origin="cdkOverlayOrigin">
+  <ng-container [ngSwitch]="currentIndex">
+    <pasc-node-search *ngSwitchCase="-1" [nodes]="nodes" [withExamples]="withExamples" (search)="search.emit($event)"
+      (configureClick)="settingChange.emit(['node', $event]); gotoStep(0)"
+      (useDefaultsClick)="defaultsClick.emit($event); submit()" (closeClick)="close()">
+    </pasc-node-search>
+
+    <ng-container *ngSwitchCase="0">
+      <ng-container *ngTemplateOutlet="header"></ng-container>
+
+      <bric-node-and-edge-type-selection-form class="content" [itemNodeTypeList]="nodeList1"
+        [itemEdgeTypeList]="edgeList1" (filteredNodeList)="settingChange.emit(['nodeFilters1', $event])"
+        (filteredEdgeList)="settingChange.emit(['edgeFilters1', $event])">
+      </bric-node-and-edge-type-selection-form>
+
+      <ng-container *ngTemplateOutlet="boltButton"></ng-container>
+
+      <ng-container *ngTemplateOutlet="helpSection"></ng-container>
+      <div class="buttons">
+        <ng-container *ngTemplateOutlet="submitButton; context: { type: 'secondary' }"></ng-container>
+        <ng-container *ngTemplateOutlet="nextButton"></ng-container>
+      </div>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="1">
+      <ng-container *ngTemplateOutlet="header"></ng-container>
+
+      <bric-node-and-edge-type-selection-form class="content" [itemNodeTypeList]="nodeList2"
+        [itemEdgeTypeList]="edgeList2" (filteredNodeList)="settingChange.emit(['nodeFilters2', $event])"
+        (filteredEdgeList)="settingChange.emit(['edgeFilters2', $event])">
+      </bric-node-and-edge-type-selection-form>
+
+      <ng-container *ngTemplateOutlet="boltButton"></ng-container>
+
+      <ng-container *ngTemplateOutlet="helpSection"></ng-container>
+      <ng-container *ngTemplateOutlet="nextButton"></ng-container>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="2">
+      <ng-container *ngTemplateOutlet="header"></ng-container>
+
+      <bric-show-neighborhoods class="content" [maxNeighborhoodSize]="settings.maxNeighborhoodSize"
+        [showMetagraphView]="settings.metagraphView" (maxNeighborhoodSizeChange)="settingChange.emit(['maxNeighborhoodSize', $event])"
+        (showMetagraphViewChange)="settingChange.emit(['metagraphView', $event])">
+      </bric-show-neighborhoods>
+
+      <ng-container *ngTemplateOutlet="submitButton"></ng-container>
+    </ng-container>
+  </ng-container>
+
+  <ng-template #header>
+    <bric-label class="header-label" value="Configure Neighborhoods"></bric-label>
+    <button mat-icon-button class="close-button" (click)="close()">
+      <mat-icon svgIcon="close"></mat-icon>
+    </button>
+    <bric-label class="header-sub-label" [value]="headerSubLabel"></bric-label>
+    <bric-form-stepper class="form-stepper" [steps]="steps" (stepClick)="gotoStep($event.index)">
+    </bric-form-stepper>
+  </ng-template>
+
+  <ng-template #helpSection>
+    <div class="help">
+      <div class="filler"></div>
+      <bric-label [value]="helpLabel"></bric-label>
+      <!-- TODO show help -->
+      <button mat-icon-button class="tooltip" [disabled]="defaultSettingsPanelOpen">
+        <mat-icon svgIcon="help_default_neighborhood_selection"></mat-icon>
+      </button>
+    </div>
+  </ng-template>
+
+  <ng-template #nextButton>
+    <bric-button class="button" text="NEXT" [disabled]="defaultSettingsPanelOpen" (buttonClick)="gotoStep(currentIndex + 1)">
+    </bric-button>
+  </ng-template>
+
+  <ng-template #submitButton let-type="type">
+    <bric-button class="button" text="SHOW NEIGHBORHOODS" [type]="type ?? 'primary'" [disabled]="defaultSettingsPanelOpen" (buttonClick)="submit()">
+    </bric-button>
+  </ng-template>
+
+  <ng-template #boltButton>
+    <button mat-icon-button class="bolt-button" (click)="toggleDefaultSettingsPanel()">
+      <mat-icon [svgIcon]="defaultSettingsPanelIcon"></mat-icon>
+    </button>
+  </ng-template>
+</div>
+
+<ng-template cdkConnectedOverlay [cdkConnectedOverlayOrigin]="origin" [cdkConnectedOverlayPositions]="POSITION"
+  [cdkConnectedOverlayOpen]="defaultSettingsPanelOpen" [cdkConnectedOverlayHasBackdrop]="false"
+  [cdkConnectedOverlayPush]="true" [cdkConnectedOverlayViewportMargin]="16">
+  <bric-attributes-filter-form class="attribute-filter-form" [settings]="defaultSettings"
+    (saveSettings)="toggleDefaultSettingsPanel(); defaultSettingsChange.emit(defaultSettings = $event)"
+    (clearIconClick)="toggleDefaultSettingsPanel()">
+  </bric-attributes-filter-form>
+</ng-template>

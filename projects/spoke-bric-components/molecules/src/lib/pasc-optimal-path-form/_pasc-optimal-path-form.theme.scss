@@ -1,0 +1,15 @@
+@use "sass:map";
+@use "@angular/material" as mat;
+
+$colors: () !default;
+$typography: () !default;
+
+.pasc-optimal-path-form {
+  .bric-multi-select-list {
+    border-color: #e0e0e0;
+  }
+
+  .items-label {
+    color: #616161;
+  }
+}

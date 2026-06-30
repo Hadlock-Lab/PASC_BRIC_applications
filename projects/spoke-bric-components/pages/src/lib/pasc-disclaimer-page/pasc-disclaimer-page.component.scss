@@ -1,0 +1,23 @@
+:host {
+  margin: 4rem;
+
+  .pasc-disclaimer-wrapper {
+    width: 210mm;
+    height: 100%;
+    margin: auto;
+    padding: 20mm;
+
+    .pasc-title {
+      font-size: 1.5rem;
+      font-weight: bolder;
+      margin-bottom: 1rem;
+    }
+
+    .pasc-subtitle {
+      font-size: 1rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      margin-top: 3rem;
+    }
+  }
+}

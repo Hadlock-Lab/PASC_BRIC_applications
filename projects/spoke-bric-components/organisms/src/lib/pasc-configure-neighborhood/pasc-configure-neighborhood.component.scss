@@ -1,0 +1,90 @@
+:host {
+  display: block;
+
+  .configure-neighborhood {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    &.disabled {
+      .form-stepper, .content {
+        pointer-events: none !important;
+        cursor: default !important;
+      }
+    }
+  }
+
+  &.sized .configure-neighborhood {
+    min-width: 35rem;
+    min-height: 38.5rem;
+    padding: 1.875rem 2rem;
+  }
+
+  .header-label {
+    font-size: 1.25rem;
+    color: #616161;
+    margin-bottom: 0.5rem;
+  }
+
+  .header-sub-label {
+    margin-bottom: 2rem;
+  }
+
+  .form-stepper {
+    width: 100%;
+    margin-bottom: 1.5rem;
+  }
+
+  .content {
+    width: 100%;
+    flex-grow: 1;
+    margin-bottom: 1rem;
+  }
+
+  .help {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+
+    .tooltip {
+      width: 1.5rem;
+      height: 1.5rem;
+      line-height: 1.5rem;
+    }
+  }
+
+  .buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    gap: 1rem;
+
+    .button {
+      min-width: 14.375rem;
+    }
+  }
+
+  .button {
+    min-width: 19rem;
+    max-width: 19rem;
+  }
+
+  .close-button {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.75rem;
+  }
+
+  .filler {
+    flex-grow: 1;
+  }
+
+  .bolt-button {
+    position: absolute;
+    top: 13rem;
+    right: 1.75rem;
+    z-index: 1;
+  }
+}

@@ -1,0 +1,4 @@
+<button mat-raised-button class="button" [class.primary]="type === 'primary'"
+        [class.secondary]="type === 'secondary'" (click)="buttonClick.emit()" [disabled]="disabled">
+  <mat-label class="label">{{text}}</mat-label>
+</button>

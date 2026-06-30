@@ -1,0 +1,17 @@
+@use "sass:map";
+@use "@angular/material" as mat;
+
+$colors: () !default;
+$typography: () !default;
+
+.pasc-disclaimer-page {
+  .description {
+    color: white;
+  }
+}
+
+// Backdrops live outside the landing page
+.cookie-notice-backdrop,
+.cookie-settings-backdrop {
+  background-color: rgba(0, 0, 0, 0.64);
+}

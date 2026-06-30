@@ -1,0 +1,13 @@
+<mat-tab-group animationDuration="0ms" [disablePagination]="true" (selectedTabChange)="tabChange.emit($event)">
+  <mat-tab label="Intermediate nodes in paths">
+    <bric-node-type-settings-form class="bric-form" [itemNodeTypeList]="itemNodeTypeList"
+      (filteredNodeList)="filteredNodeList.emit($event)">
+    </bric-node-type-settings-form>
+  </mat-tab>
+
+  <mat-tab label="Intermediate edges in paths">
+    <bric-edge-type-selection-form class="bric-form" [itemEdgeTypeList]="itemEdgeTypeList"
+      (filteredEdgeList)="filteredEdgeList.emit($event)">
+    </bric-edge-type-selection-form>
+  </mat-tab>
+</mat-tab-group>

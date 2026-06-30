@@ -1,0 +1,11 @@
+:host {
+  display: block;
+
+  .bric-form {
+    margin-top: 1rem;
+  }
+
+  .bric-node-type-settings-form, .bric-edge-type-selection-form{
+    height: 16rem;
+  }
+}

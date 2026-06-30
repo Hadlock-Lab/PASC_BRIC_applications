@@ -1,0 +1,39 @@
+@use "sass:color";
+@use "sass:map";
+@use "@angular/material" as mat;
+
+$colors: () !default;
+$typography: () !default;
+
+$primary: map.get($colors, "primary");
+$primary-color: mat.get-color-from-palette($primary, 500);
+$primary-contrast-color: mat.get-color-from-palette($primary, "500-contrast");
+
+$accent: map.get($colors, "accent");
+$accent-color: mat.get-color-from-palette($accent, 500);
+$accent-contrast-color: mat.get-color-from-palette($accent, "500-contrast");
+
+@mixin define-button-colors($color, $contrast, $disabled-border: $contrast) {
+  color: $color;
+  background-color: $contrast;
+  border-color: $contrast;
+
+  &:disabled {
+    color: $color;
+    background-color: color.change($contrast, $alpha: 0.24);
+    border-color: unset;
+  }
+
+  &:not(:disabled):hover {
+    color: $contrast;
+    background-color: $color;
+  }
+}
+
+.pasc-button .button {
+  @include define-button-colors($primary-contrast-color, $primary-color, rgba(0, 0, 0, 0.12));
+
+  &.secondary {
+    @include define-button-colors($accent-contrast-color, $accent-color);
+  }
+}

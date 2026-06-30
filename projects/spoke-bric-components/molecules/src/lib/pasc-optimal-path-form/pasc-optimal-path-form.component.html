@@ -1,0 +1,58 @@
+<div class="search-container">
+  <div class="top-section">
+    <bric-label class="optimal-label" value="Optimal Path"></bric-label>
+    <button mat-icon-button class="clear-button" (click)="closeForm.emit()">
+      <mat-icon svgIcon="close"></mat-icon>
+    </button>
+  </div>
+  <div class="type-section">
+    <div class="search-start-node">
+      <bric-search-input [placeholder]="placeholderStartNode" (search)="searchStartNode.emit($event)"
+        [value]="searchValueStartNode">
+      </bric-search-input>
+      <bric-multi-select-list [values]="startNodeList" (selectedOptionsChange)="selectedStartNodesChanged($event)">
+      </bric-multi-select-list>
+    </div>
+
+    <div class="search-end-node">
+      <bric-search-input [placeholder]="placeholderEndNode" (search)="searchEndNode.emit($event)"
+        [value]="searchValueEndNode">
+      </bric-search-input>
+      <bric-multi-select-list [values]="endNodeList" (selectedOptionsChange)="selectedEndNodesChanged($event)">
+      </bric-multi-select-list>
+    </div>
+
+  </div>
+  <div *ngIf="withExamples">
+    Example queries:
+    <span class="exampleButton" (click)="prefillSearch('1')">long covid -> covid-19</span>,
+    <span class="exampleButton" (click)="prefillSearch('2')">long covid -> tryptophan</span>,
+    <span class="exampleButton" (click)="prefillSearch('3')">long covid -> serotonin</span>
+  </div>
+  <div class="type-instance-section">
+    <pasc-node-and-edge-type-selection-form class="node-edge-form" [itemNodeTypeList]="itemNodeTypeList"
+      [itemEdgeTypeList]="itemEdgeTypeList" (filteredNodeList)="filteredNodeList=$event"
+      (filteredEdgeList)="filteredEdgeList=$event" (tabChange)="isTabNodes = $event['tab'].textLabel === 'Nodes'">
+    </pasc-node-and-edge-type-selection-form>
+  </div>
+  <div class="section-input">
+    <div *ngIf="isTabNodes">
+      <div class="input-container">
+        <p class="items-label">Max # of output nodes</p>
+        <bric-numeric-input [(value)]="maxNoOfOutputNodes" [placeholder]="maxNoOfOutputNodesPlaceHolderText">
+        </bric-numeric-input>
+      </div>
+
+      <div class="input-container">
+        <p class="items-label">Max path length</p>
+        <bric-numeric-input [(value)]="maxPathLength" [placeholder]="maxPathLengthPlaceHolderText"></bric-numeric-input>
+      </div>
+    </div>
+    <div class="filler"></div>
+    <div class="bottom-wrapper">
+      <bric-button class="pasc-find-btn" text="FIND PATHS" (buttonClick)="findPath()"></bric-button>
+      <a href="/pasc-disclaimer" target="_blank"><span>Disclaimer & privacy policy</span></a>
+      <a href="mailto:pascappsrecover@isbscience.org" target="_blank"><span>Contact us & error report</span></a>
+    </div>
+  </div>
+</div>
